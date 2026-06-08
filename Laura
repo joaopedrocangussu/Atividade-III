@@ -1,0 +1,466 @@
+# ANÁLISE ORIENTADA A OBJETOS – CENÁRIOS PROPOSTOS
+
+## CENÁRIO 01 – ESTACIONAMENTO
+
+### 1. Entidades (Classes)
+
+Classes principais:
+
+* Veiculo (abstrata)
+* Carro
+* Moto
+* Caminhao
+* Ticket
+* Estacionamento
+* Pagamento
+
+Classes de pagamento:
+
+* PagamentoDinheiro
+* PagamentoCartao
+
+### 2. Métodos
+
+#### Veiculo
+
+* calcularValor(int horas)
+
+#### Carro
+
+* calcularValor()
+
+#### Moto
+
+* calcularValor()
+
+#### Caminhao
+
+* calcularValor()
+
+#### Ticket
+
+* registrarEntrada()
+* registrarSaida()
+* calcularTempo()
+
+#### Estacionamento
+
+* gerarTicket()
+* encerrarTicket()
+
+#### Pagamento
+
+* realizarPagamento(valor)
+
+### 3. Interfaces
+
+#### Interface IPagamento
+
+Responsável por definir o comportamento dos meios de pagamento.
+
+Método:
+
+* realizarPagamento(double valor)
+
+Implementações:
+
+* PagamentoDinheiro
+* PagamentoCartao
+
+#### Interface ICobranca (Opcional)
+
+Método:
+
+* calcularValor(int horas)
+
+### 4. Relacionamentos
+
+* Veiculo é superclasse de Carro, Moto e Caminhao.
+* Ticket possui um Veiculo.
+* Estacionamento gerencia vários Tickets.
+* Pagamento possui especializações Cartão e Dinheiro.
+
+### 5. Tratamento de Exceções
+
+Possíveis exceções:
+
+* Ticket inexistente.
+* Saída sem ticket.
+* Tempo inválido.
+* Falha no pagamento.
+
+Exemplo:
+
+* TicketNaoEncontradoException
+* PagamentoNaoRealizadoException
+
+---
+
+# CENÁRIO 02 – PLATAFORMA DE CURSOS
+
+## 1. Entidades (Classes)
+
+* Aluno
+* Curso
+* Aula
+* Matricula
+* Progresso
+* Pagamento
+
+Especializações:
+
+* CursoGratuito
+* CursoPago
+
+Formas de pagamento:
+
+* PagamentoCartao
+* PagamentoPix
+
+## 2. Métodos
+
+### Aluno
+
+* matricular()
+* consultarProgresso()
+
+### Curso
+
+* adicionarAula()
+* listarAulas()
+
+### Matricula
+
+* registrarMatricula()
+
+### Progresso
+
+* registrarConclusaoAula()
+* calcularPercentual()
+
+### CursoPago
+
+* processarPagamento()
+
+## 3. Interfaces
+
+### Interface IPagamento
+
+Método:
+
+* realizarPagamento()
+
+Implementações:
+
+* PagamentoCartao
+* PagamentoPix
+
+### Interface IConsumivel
+
+Método:
+
+* assistirAula()
+
+## 4. Relacionamentos
+
+* Aluno realiza Matrícula.
+* Matrícula relaciona Aluno e Curso.
+* Curso possui várias Aulas.
+* Aluno possui um Progresso para cada Curso.
+* Curso pode ser Gratuito ou Pago.
+* Curso Pago utiliza Pagamento.
+
+## 5. Tratamento de Exceções
+
+Possíveis exceções:
+
+* Curso não encontrado.
+* Matrícula duplicada.
+* Pagamento recusado.
+* Acesso a curso pago sem pagamento.
+
+Exemplo:
+
+* MatriculaDuplicadaException
+* PagamentoNaoAprovadoException
+
+---
+
+# CENÁRIO 03 – EMPRESA DE SERVIÇOS TÉCNICOS
+
+## 1. Entidades (Classes)
+
+* Cliente
+* Tecnico
+* OrdemServico
+* Servico (abstrata)
+
+Especializações:
+
+* Manutencao
+* Instalacao
+* Suporte
+
+## 2. Métodos
+
+### OrdemServico
+
+* abrir()
+* atribuirTecnico()
+* finalizar()
+* calcularValor()
+
+### Servico
+
+* executar()
+* calcularPreco()
+
+### Manutencao
+
+* executar()
+
+### Instalacao
+
+* executar()
+
+### Suporte
+
+* executar()
+
+## 3. Interfaces
+
+### Interface IExecutavel
+
+Método:
+
+* executar()
+
+Implementações:
+
+* Manutencao
+* Instalacao
+* Suporte
+
+## 4. Relacionamentos
+
+* Cliente abre Ordem de Serviço.
+* Técnico executa Ordem de Serviço.
+* Ordem de Serviço possui um Serviço.
+* Serviço pode ser Manutenção, Instalação ou Suporte.
+
+## 5. Tratamento de Exceções
+
+Possíveis exceções:
+
+* Técnico indisponível.
+* Ordem já finalizada.
+* Serviço inexistente.
+* Valor inválido.
+
+Exemplo:
+
+* TecnicoIndisponivelException
+* OrdemJaFinalizadaException
+
+---
+
+# CENÁRIO 04 – PLATAFORMA DE STREAMING
+
+## 1. Entidades (Classes)
+
+* Usuario
+* Plano (abstrata)
+* Conteudo
+* Assinatura
+* Pagamento
+
+Especializações de Plano:
+
+* PlanoBasico
+* PlanoPremium
+
+Especializações de Conteúdo:
+
+* Filme
+* Serie
+
+Formas de pagamento:
+
+* PagamentoCartao
+* PagamentoPix
+
+## 2. Métodos
+
+### Usuario
+
+* assinarPlano()
+* assistirConteudo()
+
+### Plano
+
+* verificarAcesso()
+
+### Assinatura
+
+* renovar()
+* cancelar()
+
+### Conteudo
+
+* reproduzir()
+
+## 3. Interfaces
+
+### Interface IPagamento
+
+Método:
+
+* processarPagamento()
+
+### Interface IAcesso
+
+Método:
+
+* verificarAcesso()
+
+## 4. Relacionamentos
+
+* Usuário possui uma Assinatura.
+* Assinatura está vinculada a um Plano.
+* Plano pode ser Básico ou Premium.
+* Conteúdo pode ser Filme ou Série.
+* Pagamento pode ocorrer por Cartão ou Pix.
+
+## 5. Tratamento de Exceções
+
+Possíveis exceções:
+
+* Assinatura vencida.
+* Pagamento recusado.
+* Conteúdo indisponível para o plano.
+
+Exemplo:
+
+* AssinaturaExpiradaException
+* AcessoNegadoException
+
+---
+
+# CENÁRIO 05 – E-COMMERCE
+
+## 1. Entidades (Classes)
+
+### Principais
+
+* Cliente
+* Produto
+* Carrinho
+* Pedido
+* ItemPedido
+* Pagamento
+* Entrega
+
+### Formas de Pagamento
+
+* PagamentoCartao
+* PagamentoPix
+* PagamentoBoleto
+
+### Tipos de Entrega
+
+* EntregaNormal
+* EntregaExpressa
+
+## 2. Métodos
+
+### Carrinho
+
+* adicionarProduto()
+* removerProduto()
+* calcularTotal()
+* converterPedido()
+
+### Pedido
+
+* gerarPedido()
+* calcularValorFinal()
+
+### ItemPedido
+
+* calcularSubtotal()
+
+### Pagamento
+
+* realizarPagamento()
+
+### Entrega
+
+* calcularFrete()
+* calcularPrazo()
+
+## 3. Interfaces
+
+### Interface IPagamento
+
+Método:
+
+* realizarPagamento()
+
+Implementações:
+
+* Cartão
+* Pix
+* Boleto
+
+### Interface ITipoEntrega
+
+Métodos:
+
+* calcularFrete()
+* calcularPrazo()
+
+Implementações:
+
+* EntregaNormal
+* EntregaExpressa
+
+## 4. Relacionamentos
+
+* Cliente possui um Carrinho.
+* Carrinho possui vários Produtos.
+* Carrinho gera um Pedido.
+* Pedido possui vários Itens.
+* Cada Item referencia um Produto.
+* Pedido possui um Pagamento.
+* Pedido possui uma Entrega.
+
+ 5. Tratamento de Exceções
+
+Possíveis exceções:
+
+* Produto sem estoque.
+* Carrinho vazio.
+* Pagamento recusado.
+* Endereço inválido.
+
+Exemplo:
+
+* EstoqueInsuficienteException
+* CarrinhoVazioException
+* PagamentoNaoAprovadoException
+
+---
+
+# CONCLUSÃO
+
+Os cinco cenários utilizam conceitos fundamentais da Orientação a Objetos:
+
+* Herança
+* Polimorfismo
+* Interfaces
+* Associação
+* Composição
+* Encapsulamento
+* Tratamento de Exceções
+
+O uso de interfaces permite desacoplamento entre as regras de negócio e suas implementações, enquanto a herança e o polimorfismo facilitam a manutenção e expansão do sistema, atendendo aos princípios SOLID e às boas práticas de desenvolvimento orientado a objetos.
